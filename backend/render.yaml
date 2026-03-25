@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: soundrip-backend
+    runtime: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: FRONTEND_URL
+        value: https://your-app.vercel.app   # update after Vercel deploy
+```
+
+### Frontend — create a `.env.production` file
+
+Inside `frontend/`, create this file:
+```
+REACT_APP_API_URL=https://your-backend.onrender.com
